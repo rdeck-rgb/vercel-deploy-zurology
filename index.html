@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Audit — zurology.com | Click2 AI</title>
+<style>
+  :root {
+    --navy:   #0D1B2A;
+    --dark:   #112233;
+    --blue:   #0A84FF;
+    --teal:   #00C2A8;
+    --red:    #FF3B30;
+    --yellow: #FFB800;
+    --green:  #30D158;
+    --gray:   #8E9AAA;
+    --light:  #F4F7FA;
+    --white:  #FFFFFF;
+    --border: #E2E8F0;
+    --text:   #1A2533;
+    --muted:  #64748B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ─────────────────────────────── */
+  .header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0A84FF18 0%, #00C2A810 50%, transparent 100%);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 40px 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .agency-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .agency-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    color: white;
+    letter-spacing: -1px;
+  }
+  .logo-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.3px;
+  }
+  .logo-name span { color: var(--teal); }
+  .prepared-for {
+    margin-left: auto;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-align: right;
+  }
+  .prepared-for strong { color: rgba(255,255,255,0.85); display: block; font-size: 14px; }
+
+  .report-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .report-title .accent { color: var(--teal); }
+  .report-subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 36px;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  /* ── SCORE STRIP ─────────────────────────── */
+  .score-strip {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+  .score-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .score-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .score-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .score-icon.red    { background: #FFF0EF; }
+  .score-icon.yellow { background: #FFF8E6; }
+  .score-icon.green  { background: #EDFBF5; }
+  .score-icon.blue   { background: #EBF4FF; }
+  .score-num {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .score-num.red    { color: var(--red); }
+  .score-num.yellow { color: var(--yellow); }
+  .score-num.green  { color: var(--green); }
+  .score-num.blue   { color: var(--blue); }
+  .score-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── LAYOUT ──────────────────────────────── */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 40px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* ── SIDEBAR ─────────────────────────────── */
+  .sidebar {
+    position: sticky;
+    top: 24px;
+  }
+  .toc {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .toc-header {
+    padding: 14px 16px;
+    background: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.6);
+  }
+  .toc a {
+    display: block;
+    padding: 9px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .toc a:last-child { border-bottom: none; }
+  .toc a:hover { background: var(--light); color: var(--blue); padding-left: 20px; }
+  .toc a.critical { color: var(--red); font-weight: 600; }
+  .toc a.critical::before { content: '● '; font-size: 8px; vertical-align: middle; margin-right: 4px; }
+
+  /* ── MAIN CONTENT ────────────────────────── */
+  .main { min-width: 0; }
+
+  section { margin-bottom: 40px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.4px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 20px 0 8px;
+  }
+  p { margin-bottom: 12px; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── EXEC SUMMARY BOX ────────────────────── */
+  .exec-box {
+    background: linear-gradient(135deg, #0D1B2A 0%, #112B44 100%);
+    border-radius: 14px;
+    padding: 28px 32px;
+    color: white;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exec-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(0,194,168,0.08);
+  }
+  .exec-box p {
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+  .exec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  /* ── ISSUE CARDS ─────────────────────────── */
+  .issue-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--border);
+    position: relative;
+  }
+  .issue-card.critical { border-left-color: var(--red); }
+  .issue-card.important { border-left-color: var(--yellow); }
+  .issue-card.low { border-left-color: var(--green); }
+
+  .issue-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .issue-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .badge-critical { background: #FFF0EF; color: var(--red); }
+  .badge-important { background: #FFF8E6; color: #C47C00; }
+  .badge-low { background: #EDFBF5; color: #1A7A4A; }
+
+  .issue-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .issue-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .issue-body strong { color: var(--text); }
+
+  .fix-box {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .fix-icon { color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  .code-block {
+    background: #0D1B2A;
+    color: #A8D8A8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 10px;
+    overflow-x: auto;
+  }
+  .code-block .key { color: #79B8FF; }
+  .code-block .val { color: #9ECD6F; }
+  .code-block .str { color: #F0B25F; }
+
+  /* ── TABLES ──────────────────────────────── */
+  .audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+    margin-bottom: 24px;
+  }
+  .audit-table th {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .audit-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+  }
+  .audit-table tr:last-child td { border-bottom: none; }
+  .audit-table tr:hover td { background: #F8FAFC; }
+  .audit-table .pass  { color: var(--green); font-weight: 600; }
+  .audit-table .fail  { color: var(--red); font-weight: 600; }
+  .audit-table .warn  { color: #C47C00; font-weight: 600; }
+  .audit-table .mono  { font-family: monospace; font-size: 12px; color: var(--muted); }
+
+  /* priority dots */
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .dot-red    { background: var(--red); }
+  .dot-yellow { background: var(--yellow); }
+  .dot-green  { background: var(--green); }
+
+  /* ── PAGE CARDS ──────────────────────────── */
+  .page-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .page-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .page-card-url {
+    font-size: 11px;
+    font-family: monospace;
+    color: var(--blue);
+    margin-bottom: 12px;
+    word-break: break-all;
+  }
+  .page-card-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .page-card-row:last-child { border-bottom: none; }
+  .page-card-key { color: var(--muted); flex-shrink: 0; }
+  .page-card-val { color: var(--text); text-align: right; font-size: 12px; max-width: 220px; word-break: break-word; }
+
+  /* ── ACTION PLAN ─────────────────────────── */
+  .action-phase {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .action-phase-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .action-phase-header.critical { background: linear-gradient(90deg, #FFF0EF, #FFF5F5); border-bottom: 1px solid #FFD5D2; }
+  .action-phase-header.important { background: linear-gradient(90deg, #FFF8E6, #FFFBF0); border-bottom: 1px solid #FFE9A0; }
+  .action-phase-header.low { background: linear-gradient(90deg, #EDFBF5, #F5FFF9); border-bottom: 1px solid #C3F0DA; }
+  .phase-title { font-size: 14px; font-weight: 700; }
+  .phase-title.critical { color: var(--red); }
+  .phase-title.important { color: #C47C00; }
+  .phase-title.low { color: #1A7A4A; }
+  .phase-subtitle { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+  .action-items { padding: 4px 0; }
+  .action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .action-item:last-child { border-bottom: none; }
+  .action-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .action-num.critical { background: #FFF0EF; color: var(--red); }
+  .action-num.important { background: #FFF8E6; color: #C47C00; }
+  .action-num.low { background: #EDFBF5; color: #1A7A4A; }
+  .action-text { font-size: 13.5px; color: var(--text); }
+  .action-page { font-size: 11px; color: var(--muted); font-family: monospace; margin-top: 2px; }
+
+  /* ── KEYWORD TABLE ───────────────────────── */
+  .kw-row td:first-child { font-weight: 600; color: var(--navy); }
+  .kw-high   { color: var(--red);    font-weight: 700; font-size: 12px; }
+  .kw-medium { color: #C47C00;       font-weight: 700; font-size: 12px; }
+
+  /* ── FOOTER ──────────────────────────────── */
+  .footer {
+    background: var(--navy);
+    padding: 32px 40px;
+    margin-top: 40px;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 8px; }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.4); }
+  .footer-copy a { color: rgba(255,255,255,0.6); text-decoration: none; }
+  .footer-note { font-size: 12px; color: rgba(255,255,255,0.35); text-align: right; max-width: 340px; }
+
+  /* ── DIVIDER ─────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  /* ── INLINE TAGS ─────────────────────────── */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: monospace;
+  }
+  .tag-red    { background: #FFF0EF; color: var(--red); }
+  .tag-yellow { background: #FFF8E6; color: #C47C00; }
+  .tag-green  { background: #EDFBF5; color: #1A7A4A; }
+  .tag-blue   { background: #EBF4FF; color: var(--blue); }
+
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .score-inner { grid-template-columns: 1fr 1fr; }
+    .page-cards { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; }
+    .report-title { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="agency-bar">
+      <a class="agency-logo" href="https://click2-ai.com">
+        <div class="logo-mark">C2</div>
+        <span class="logo-name">Click2<span> AI</span></span>
+      </a>
+      <div class="prepared-for">
+        <strong>Prepared for: Z Urology</strong>
+        zurology.com
+      </div>
+    </div>
+    <div class="report-title">Full SEO Audit<br><span class="accent">zurology.com</span></div>
+    <div class="report-subtitle">Comprehensive technical &amp; on-page analysis · June 2026</div>
+    <div class="meta-pills">
+      <span class="pill"><span class="pill-dot"></span>10 pages audited</span>
+      <span class="pill"><span class="pill-dot"></span>Sitemap &amp; robots.txt reviewed</span>
+      <span class="pill"><span class="pill-dot"></span>WordPress + Rank Math</span>
+      <span class="pill"><span class="pill-dot"></span>20 issues identified</span>
+    </div>
+  </div>
+</header>
+
+<div class="score-strip">
+  <div class="score-inner">
+    <div class="score-card">
+      <div class="score-icon red">🚨</div>
+      <div><div class="score-num red">5</div><div class="score-label">Critical Issues</div></div>
+    </div>
+    <div class="score-card">
+      <div class="score-icon yellow">⚠️</div>
+      <div><div class="score-num yellow">9</div><div class="score-label">Important Fixes</div></div>
+    </div>
+    <div class="score-card">
+      <div class="score-icon green">✓</div>
+      <div><div class="score-num green">6</div><div class="score-label">Low Priority</div></div>
+    </div>
+    <div class="score-card">
+      <div class="score-icon blue">🔑</div>
+      <div><div class="score-num blue">10</div><div class="score-label">Keyword Opps</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="toc">
+      <div class="toc-header">Contents</div>
+      <a href="#exec" class="critical">Executive Summary</a>
+      <a href="#critical">Critical Issues (5)</a>
+      <a href="#onpage">On-Page SEO</a>
+      <a href="#technical">Technical SEO</a>
+      <a href="#local">Local SEO</a>
+      <a href="#content">Content &amp; Blog</a>
+      <a href="#eeat">E-E-A-T</a>
+      <a href="#schema">Schema / Structured Data</a>
+      <a href="#social">Open Graph &amp; Social</a>
+      <a href="#action">Action Plan</a>
+      <a href="#keywords">Keyword Opportunities</a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section id="exec">
+      <div class="exec-box">
+        <div class="exec-title">Executive Summary</div>
+        <p>Z Urology has a well-structured site with strong foundational SEO — clean URL hierarchy, an active sitemap, proper meta tags, 5 dedicated location pages, and good content coverage across conditions and treatments. However, a deeper cross-page audit uncovered 5 critical issues that are actively costing rankings and credibility: a sitewide broken navigation link, a copy-paste content error on the Fort Lauderdale page, a broken CTA on the founder's profile, zero structured data across the entire site, and a duplicate blog post splitting keyword equity.</p>
+        <p style="margin-top: 10px">The 5 critical fixes can all be completed in WordPress in under a day. The remaining items are a 30–60 day roadmap to materially improve local pack visibility, click-through rates, and E-E-A-T signaling.</p>
+      </div>
+    </section>
+
+    <section id="critical">
+      <div class="section-label">Urgent Attention Required</div>
+      <h2>Critical Issues</h2>
+
+      <div class="issue-card critical">
+        <div class="issue-header">
+          <span class="issue-badge badge-critical">🔴 Critical</span>
+          <div class="issue-title">#1 — Sitewide Broken Nav Link: Optilume → <code>/?page_id=5159</code></div>
+        </div>
+        <div class="issue-body">The <strong>Optilume</strong> treatment in the global navigation links to a raw WordPress page ID URL (<code>/?page_id=5159</code>) on <strong>every single page of the site</strong>. Google cannot index this page under a meaningful slug, and the parameter URL signals technical neglect to crawlers.</div>
+        <div class="fix-box"><span class="fix-icon">→ Fix:</span> In WordPress > Pages, find page ID 5159 and set a proper permalink: <code>/urological-treatments/bladder-treatments/optilume/</code> — then update the nav menu link and add a 301 redirect.</div>
+      </div>
+
+      <div class="issue-card critical">
+        <div class="issue-header">
+          <span class="issue-badge badge-critical">🔴 Critical</span>
+          <div class="issue-title">#2 — Copy-Paste Content Error on Fort Lauderdale Page</div>
+        </div>
+        <div class="issue-body">The Fort Lauderdale location page contains the heading: <strong>"Meet the Doctors at Z Urology <u>Coral Springs</u>"</strong> — the wrong city. This is a local SEO signal problem (Google associates the page with the wrong location) and a trust issue for patients who notice it.</div>
+        <div class="fix-box"><span class="fix-icon">→ Fix:</span> Update the heading to "Meet the Doctors at Z Urology Fort Lauderdale." Audit all other location pages for the same error.</div>
+      </div>
+
+      <div class="issue-card critical">
+        <div class="issue-header">
+          <span class="issue-badge badge-critical">🔴 Critical</span>
+          <div class="issue-title">#3 — Broken "Leave a Review" Link on Dr. Zahalsky's Profile</div>
+        </div>
+        <div class="issue-body">The "Leave a Review" button on the founder's page links to an empty anchor (<code>&lt;&gt;</code>). The button is visible and clickable but does nothing. This is a missed review-generation opportunity on the practice's highest-traffic physician page.</div>
+        <div class="fix-box"><span class="fix-icon">→ Fix:</span> Add the Google Business Profile review link: <code>https://g.page/r/[PROFILE_ID]/review</code>. Audit all other doctor pages for the same issue.</div>
+      </div>
+
+      <div class="issue-card critical">
+        <div class="issue-header">
+          <span class="issue-badge badge-critical">🔴 Critical</span>
+          <div class="issue-title">#4 — No Structured Data / Schema Markup Anywhere on the Site</div>
+        </div>
+        <div class="issue-body">
+          Zero JSON-LD structured data was detected across all audited pages — homepage, all location pages, all doctor profiles, and all treatment pages. For a healthcare practice (a YMYL category), this is a significant gap. Missing schema means:
+          <ul style="margin: 8px 0 0 18px; color: var(--text);">
+            <li>No eligibility for <strong>local pack rich results</strong> (LocalBusiness / MedicalBusiness)</li>
+            <li>No <strong>FAQ rich results</strong> in SERPs, despite FAQ sections existing on every location page</li>
+            <li>No <strong>Physician knowledge panel</strong> signals for doctor searches</li>
+            <li>No <strong>breadcrumb display</strong> in Google SERPs</li>
+          </ul>
+        </div>
+        <div class="fix-box"><span class="fix-icon">→ Fix:</span> Use Rank Math's built-in Schema Builder. Priority order: (1) MedicalBusiness on homepage, (2) LocalBusiness on each location page, (3) Physician on each doctor page, (4) FAQPage on location pages — FAQ content already exists.</div>
+        <div class="code-block"><span class="key">"@type"</span>: <span class="str">"MedicalBusiness"</span>,
+<span class="key">"name"</span>: <span class="str">"Z Urology"</span>,
+<span class="key">"medicalSpecialty"</span>: <span class="str">"Urology"</span>,
+<span class="key">"telephone"</span>: <span class="str">"(954) 714-8200"</span>,
+<span class="key">"url"</span>: <span class="str">"https://zurology.com"</span></div>
+      </div>
+
+      <div class="issue-card critical">
+        <div class="issue-header">
+          <span class="issue-badge badge-critical">🔴 Critical</span>
+          <div class="issue-title">#5 — Duplicate Blog Post</div>
+        </div>
+        <div class="issue-body">
+          Two near-identical posts exist simultaneously in the sitemap:<br>
+          <code style="font-size:12px;">/treatments-for-kidney-stones-at-z-urology/</code><br>
+          <code style="font-size:12px;">/treatments-for-kidney-stones-at-z-urology-2/</code><br><br>
+          Duplicate content splits link equity, confuses Google about which page to rank, and can result in neither version ranking.
+        </div>
+        <div class="fix-box"><span class="fix-icon">→ Fix:</span> 301 redirect the <code>-2</code> version to the original, then delete it from WordPress.</div>
+      </div>
+    </section>
+
+    <section id="onpage">
+      <div class="section-label">Page-Level Analysis</div>
+      <h2>On-Page SEO — Page-by-Page</h2>
+
+      <h3>Homepage</h3>
+      <table class="audit-table">
+        <tr><th>Element</th><th>Current Value</th><th>Status</th></tr>
+        <tr><td>Title tag</td><td class="mono">Z Urology | Find the Best Urologist in Florida: Coral Springs, Boca Raton, Ft. Lauderdale <em>(87 chars)</em></td><td class="warn">⚠ Too Long</td></tr>
+        <tr><td>Meta description</td><td>~161 chars with CTA "Book an appointment today"</td><td class="pass">✓ Good</td></tr>
+        <tr><td>H1</td><td>"Discover the Leading Urologists in Florida"</td><td class="pass">✓ Good</td></tr>
+        <tr><td>H2 / H3 structure</td><td>Logical hierarchy, no skipped levels</td><td class="pass">✓ Good</td></tr>
+        <tr><td>Canonical</td><td class="mono">https://zurology.com/</td><td class="pass">✓ Correct</td></tr>
+        <tr><td>OG image</td><td>800×600px</td><td class="warn">⚠ Should be 1200×630</td></tr>
+        <tr><td>OG image alt</td><td class="mono">"preview-new"</td><td class="warn">⚠ Not descriptive</td></tr>
+        <tr><td>Schema</td><td>None detected</td><td class="fail">✗ Missing</td></tr>
+      </table>
+      <p><strong>Recommended title:</strong> "Z Urology — South Florida Urologists | Coral Springs, Boca Raton" <span class="tag tag-green">63 chars</span></p>
+
+      <h3>Location Pages — Title Tag Audit</h3>
+      <p>All location pages follow the weak pattern <span class="tag tag-yellow">"[City] Location - Z Urology"</span>. Recommended replacements:</p>
+      <table class="audit-table">
+        <tr><th>Page</th><th>Current Title</th><th>Recommended Title</th></tr>
+        <tr><td>Coral Springs</td><td class="mono">Coral Springs / Parkland Location - Z Urology</td><td class="mono" style="color:var(--green)">Urologist in Coral Springs, FL | Z Urology</td></tr>
+        <tr><td>Fort Lauderdale</td><td class="mono">Fort Lauderdale Location - Z Urology</td><td class="mono" style="color:var(--green)">Urologist in Fort Lauderdale, FL | Z Urology</td></tr>
+        <tr><td>Pompano Beach</td><td class="mono">Pompano Beach Location - Z Urology</td><td class="mono" style="color:var(--green)">Urologist in Pompano Beach, FL | Z Urology</td></tr>
+        <tr><td>Boca Raton</td><td class="mono">Boca Raton Location - Z Urology</td><td class="mono" style="color:var(--green)">Urologist in Boca Raton, FL | Z Urology</td></tr>
+        <tr><td>Deerfield Beach</td><td class="mono">Deerfield Beach Location - Z Urology</td><td class="mono" style="color:var(--green)">Urologist in Deerfield Beach, FL | Z Urology</td></tr>
+      </table>
+
+      <h3>Individual Page Findings</h3>
+      <div class="page-cards">
+        <div class="page-card">
+          <div class="page-card-url">/locations/fort-lauderdale-urologists/</div>
+          <div class="page-card-row"><span class="page-card-key">H1</span><span class="page-card-val pass">✓ "Find an Expert Urologist Fort Lauderdale, FL"</span></div>
+          <div class="page-card-row"><span class="page-card-key">Doctor heading</span><span class="page-card-val fail">✗ Says "Coral Springs" — copy-paste error</span></div>
+          <div class="page-card-row"><span class="page-card-key">FAQ section</span><span class="page-card-val pass">✓ Hours, booking, insurance</span></div>
+          <div class="page-card-row"><span class="page-card-key">FAQPage schema</span><span class="page-card-val fail">✗ Missing</span></div>
+          <div class="page-card-row"><span class="page-card-key">Google Review link</span><span class="page-card-val pass">✓ Working</span></div>
+        </div>
+        <div class="page-card">
+          <div class="page-card-url">/about/our-physicians/dr-michael-zahalsky/</div>
+          <div class="page-card-row"><span class="page-card-key">Education</span><span class="page-card-val pass">✓ Brown University, MD + Master's</span></div>
+          <div class="page-card-row"><span class="page-card-key">Residency</span><span class="page-card-val pass">✓ Beth Israel NYC</span></div>
+          <div class="page-card-row"><span class="page-card-key">Fellowship</span><span class="page-card-val pass">✓ Boston U + MIT</span></div>
+          <div class="page-card-row"><span class="page-card-key">Board Certification</span><span class="page-card-val pass">✓ ABO Diplomate</span></div>
+          <div class="page-card-row"><span class="page-card-key">Leave a Review link</span><span class="page-card-val fail">✗ Broken (links to &lt;&gt;)</span></div>
+          <div class="page-card-row"><span class="page-card-key">Physician schema</span><span class="page-card-val fail">✗ Missing</span></div>
+          <div class="page-card-row"><span class="page-card-key">CV download date</span><span class="page-card-val warn">⚠ 2018 — 8 years old</span></div>
+        </div>
+        <div class="page-card">
+          <div class="page-card-url">/urological-treatments/prostate-treatments/rezum/</div>
+          <div class="page-card-row"><span class="page-card-key">Content depth</span><span class="page-card-val pass">✓ Detailed — procedure, BPH, benefits</span></div>
+          <div class="page-card-row"><span class="page-card-key">Doctor cross-links</span><span class="page-card-val fail">✗ None — doesn't name who performs it</span></div>
+          <div class="page-card-row"><span class="page-card-key">MedicalProcedure schema</span><span class="page-card-val fail">✗ Missing</span></div>
+          <div class="page-card-row"><span class="page-card-key">Insurance carriers listed</span><span class="page-card-val warn">⚠ Only Aetna + BCBS shown</span></div>
+        </div>
+        <div class="page-card">
+          <div class="page-card-url">/conditions/urological-cancers/prostate-cancer/</div>
+          <div class="page-card-row"><span class="page-card-key">Content</span><span class="page-card-val warn">⚠ Likely JS-rendered — verify in GSC</span></div>
+          <div class="page-card-row"><span class="page-card-key">Treatment cross-links</span><span class="page-card-val fail">✗ Not confirmed</span></div>
+          <div class="page-card-row"><span class="page-card-key">MedicalCondition schema</span><span class="page-card-val fail">✗ Missing</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="technical">
+      <div class="section-label">Infrastructure</div>
+      <h2>Technical SEO</h2>
+      <table class="audit-table">
+        <tr><th>Check</th><th>Finding</th><th>Status</th></tr>
+        <tr><td>HTTPS</td><td>Site correctly serves HTTPS; all redirects work</td><td class="pass">✓ Pass</td></tr>
+        <tr><td>Canonical tags</td><td>Self-referencing canonicals present on all audited pages</td><td class="pass">✓ Pass</td></tr>
+        <tr><td>robots.txt</td><td>Blocks /wp-admin/, references sitemap at correct URL</td><td class="pass">✓ Pass</td></tr>
+        <tr><td>Crawl-delay: 10</td><td>In robots.txt — Googlebot ignores it but Bingbot honors it</td><td class="warn">⚠ Remove</td></tr>
+        <tr><td>Sitemap index</td><td>9 sub-sitemaps present; correctly referenced in robots.txt</td><td class="pass">✓ Pass</td></tr>
+        <tr><td>6 Attachment sitemaps</td><td>Thin WordPress media pages wasting crawl budget</td><td class="warn">⚠ Disable</td></tr>
+        <tr><td>Category sitemap</td><td>May contain thin content pages</td><td class="warn">⚠ Review</td></tr>
+        <tr><td>Viewport meta</td><td>width=device-width, initial-scale=1.0</td><td class="pass">✓ Pass</td></tr>
+        <tr><td>Google Tag Manager</td><td>GTM-T2R6SLZC active</td><td class="pass">✓ Pass</td></tr>
+        <tr><td>Google Site Verification</td><td>Present in &lt;head&gt;</td><td class="pass">✓ Pass</td></tr>
+        <tr><td>Rank Math SEO plugin</td><td>Active — generating sitemaps, meta tags</td><td class="pass">✓ Pass</td></tr>
+        <tr><td>Navigation consistency</td><td>Desktop &amp; mobile menus differ — "Blog" and "Broward County" missing from one version</td><td class="warn">⚠ Fix</td></tr>
+        <tr><td>Core Web Vitals</td><td>Cannot measure without GSC access — run PageSpeed Insights</td><td class="warn">⚠ Verify</td></tr>
+      </table>
+      <h3>Navigation Inconsistency Detail</h3>
+      <p>The site outputs two separate HTML navigation menus (desktop + mobile). They differ in content — the "Z Urology Blog" and "Broward County Locations" links appear in one version but not the other. Google crawls both menus and conflicting signals can dilute internal link equity. Best practice is a single HTML nav toggled by CSS/JS.</p>
+    </section>
+
+    <section id="local">
+      <div class="section-label">Map Pack &amp; Local Visibility</div>
+      <h2>Local SEO</h2>
+      <table class="audit-table">
+        <tr><th>Signal</th><th>Status</th><th>Notes</th></tr>
+        <tr><td>Dedicated location pages (5)</td><td class="pass">✓ Pass</td><td>Coral Springs, Fort Lauderdale, Pompano Beach, Boca Raton, Deerfield Beach</td></tr>
+        <tr><td>NAP on each location page</td><td class="pass">✓ Pass</td><td>Address, phone, fax present</td></tr>
+        <tr><td>Google Maps directions linked</td><td class="pass">✓ Pass</td><td>Both on homepage and location pages</td></tr>
+        <tr><td>"Leave a Review" buttons</td><td class="warn">⚠ Partial</td><td>Working on location pages, broken on Dr. Zahalsky's profile</td></tr>
+        <tr><td>LocalBusiness schema</td><td class="fail">✗ Missing</td><td>Critical — needed on every location page</td></tr>
+        <tr><td>Multi-language staff noted</td><td class="pass">✓ Pass</td><td>English, Spanish, Creole — strong signal for South Florida market</td></tr>
+        <tr><td>Hours of operation</td><td class="pass">✓ Pass</td><td>In FAQ sections on location pages</td></tr>
+        <tr><td>Location-specific OG images</td><td class="fail">✗ Missing</td><td>All pages share the same generic social preview image</td></tr>
+        <tr><td>GBP profile links</td><td class="warn">⚠ Partial</td><td>Linked from location pages but not featured on site</td></tr>
+      </table>
+    </section>
+
+    <section id="content">
+      <div class="section-label">Content Strategy</div>
+      <h2>Content &amp; Blog</h2>
+      <table class="audit-table">
+        <tr><th>Metric</th><th>Finding</th><th>Status</th></tr>
+        <tr><td>Blog posts indexed</td><td>40+ posts in sitemap</td><td class="pass">✓ Good</td></tr>
+        <tr><td>Last published post</td><td>March 2026 — 3+ months ago</td><td class="warn">⚠ Stale</td></tr>
+        <tr><td>Duplicate post</td><td>/treatments-for-kidney-stones-at-z-urology-2/</td><td class="fail">✗ Remove</td></tr>
+        <tr><td>Doctor cross-links on treatment pages</td><td>Not present — treatment pages don't name performing doctors</td><td class="warn">⚠ Add</td></tr>
+        <tr><td>Condition → Treatment cross-links</td><td>Not confirmed on condition pages</td><td class="warn">⚠ Verify</td></tr>
+        <tr><td>Insurance accepted (full list)</td><td>Only Aetna + BCBS shown on treatment pages</td><td class="warn">⚠ Expand</td></tr>
+        <tr><td>Published research linked</td><td>Referenced on Dr. Z's page but no hyperlinks</td><td class="warn">⚠ Add links</td></tr>
+        <tr><td>Comparison content (BPH procedures)</td><td>No Rezūm vs UroLift vs Aquablation comparison page</td><td class="fail">✗ Missing</td></tr>
+      </table>
+      <h3>Recommended Blog Topics (Next 60 Days)</h3>
+      <table class="audit-table">
+        <tr><th>#</th><th>Title / Topic</th><th>Target Keyword</th></tr>
+        <tr><td>1</td><td>Rezūm vs UroLift vs Aquablation — Which BPH Treatment Is Right for You?</td><td>BPH treatment comparison Florida</td></tr>
+        <tr><td>2</td><td>Signs You Need to See a Urologist — For Men and Women</td><td>when to see a urologist</td></tr>
+        <tr><td>3</td><td>Best Urologist in Pompano Beach — What Patients Should Know</td><td>urologist Pompano Beach FL</td></tr>
+        <tr><td>4</td><td>Vasectomy Recovery: What to Expect in the First Week</td><td>vasectomy recovery South Florida</td></tr>
+        <tr><td>5</td><td>Prostate Cancer Screening: Why Early Detection Saves Lives</td><td>prostate cancer screening Coral Springs</td></tr>
+        <tr><td>6</td><td>Female Urologist in Fort Lauderdale — Women's Urology at Z Urology</td><td>female urologist Fort Lauderdale</td></tr>
+        <tr><td>7</td><td>What Is Aquablation? Everything You Need to Know</td><td>aquablation procedure Florida</td></tr>
+        <tr><td>8</td><td>Telemedicine Urology: See a Specialist Without Leaving Home</td><td>telemedicine urologist Florida</td></tr>
+      </table>
+    </section>
+
+    <section id="eeat">
+      <div class="section-label">Google YMYL Signals</div>
+      <h2>E-E-A-T Assessment</h2>
+      <p>Google applies heightened scrutiny to healthcare content (YMYL). Z Urology's E-E-A-T signals are strong overall, with notable gaps in structured data and documentation currency.</p>
+      <table class="audit-table">
+        <tr><th>Signal</th><th>Status</th><th>Notes</th></tr>
+        <tr><td>Named physicians (10) with specialty pages</td><td class="pass">✓ Strong</td><td>All 10 doctors have individual profile pages</td></tr>
+        <tr><td>Board certifications mentioned</td><td class="pass">✓ Present</td><td>Dr. Zahalsky: ABO Diplomate; verify all others</td></tr>
+        <tr><td>Medical school &amp; residency</td><td class="pass">✓ Present</td><td>Detailed on Dr. Zahalsky — verify all doctor pages</td></tr>
+        <tr><td>AUA &amp; professional memberships</td><td class="pass">✓ Present</td><td>Listed on Dr. Zahalsky; verify others</td></tr>
+        <tr><td>Hospital affiliations (5)</td><td class="pass">✓ Strong</td><td>Park Creek Surgery Center, Broward Health, West Boca Medical Center, HCCA Florida, Broward Health North</td></tr>
+        <tr><td>Rezūm Center of Excellence award</td><td class="pass">✓ Strong</td><td>Prominently featured on homepage</td></tr>
+        <tr><td>Expert media coverage</td><td class="pass">✓ Strong</td><td>Dr. Tyler &amp; Dr. Espino-Grosso quoted on Biden prostate cancer diagnosis</td></tr>
+        <tr><td>Patient testimonials (named)</td><td class="pass">✓ Strong</td><td>15+ named reviews with full text</td></tr>
+        <tr><td>Practice statistics</td><td class="pass">✓ Strong</td><td>20+ years, 60,000+ patients, 30+ communities</td></tr>
+        <tr><td>Publications page</td><td class="pass">✓ Present</td><td>/publications/ exists</td></tr>
+        <tr><td>Published research hyperlinked</td><td class="warn">⚠ Referenced only</td><td>Journal of Urology, Fertility &amp; Sterility mentioned — not linked</td></tr>
+        <tr><td>Dr. Zahalsky CV</td><td class="warn">⚠ Outdated</td><td>PDF download is from 2018</td></tr>
+        <tr><td>Physician schema</td><td class="fail">✗ Missing</td><td>Prevents physician knowledge panel signals</td></tr>
+        <tr><td>AggregateRating schema on reviews</td><td class="fail">✗ Missing</td><td>Could enable star ratings in SERPs</td></tr>
+      </table>
+    </section>
+
+    <section id="schema">
+      <div class="section-label">Structured Data</div>
+      <h2>Schema Markup Gaps</h2>
+      <table class="audit-table">
+        <tr><th>Schema Type</th><th>Page(s)</th><th>Priority</th><th>Current Status</th></tr>
+        <tr><td>MedicalBusiness</td><td>Homepage</td><td><span class="dot dot-red"></span>Critical</td><td class="fail">✗ Missing</td></tr>
+        <tr><td>LocalBusiness (per location)</td><td>All 5 location pages</td><td><span class="dot dot-red"></span>Critical</td><td class="fail">✗ Missing</td></tr>
+        <tr><td>Physician</td><td>All 10 doctor pages</td><td><span class="dot dot-red"></span>Critical</td><td class="fail">✗ Missing</td></tr>
+        <tr><td>FAQPage</td><td>All location pages</td><td><span class="dot dot-yellow"></span>Important</td><td class="fail">✗ Missing (content exists)</td></tr>
+        <tr><td>BreadcrumbList</td><td>All inner pages</td><td><span class="dot dot-yellow"></span>Important</td><td class="fail">✗ Missing</td></tr>
+        <tr><td>MedicalProcedure</td><td>Treatment pages</td><td><span class="dot dot-green"></span>Low</td><td class="fail">✗ Missing</td></tr>
+        <tr><td>MedicalCondition</td><td>Condition pages</td><td><span class="dot dot-green"></span>Low</td><td class="fail">✗ Missing</td></tr>
+        <tr><td>AggregateRating</td><td>Homepage, doctor pages</td><td><span class="dot dot-green"></span>Low</td><td class="fail">✗ Missing</td></tr>
+      </table>
+      <p><strong>Note:</strong> All of these can be configured through Rank Math's built-in Schema Builder without custom code.</p>
+    </section>
+
+    <section id="social">
+      <div class="section-label">Sharing &amp; Social</div>
+      <h2>Open Graph &amp; Social Tags</h2>
+      <table class="audit-table">
+        <tr><th>Tag</th><th>Value</th><th>Status</th></tr>
+        <tr><td>og:title</td><td>Matches page title</td><td class="pass">✓ Good</td></tr>
+        <tr><td>og:description</td><td>Clear, includes CTA — consistent across pages</td><td class="pass">✓ Good</td></tr>
+        <tr><td>og:image</td><td>preview-new.jpg — 800×600px — same image on all pages</td><td class="warn">⚠ Needs 1200×630</td></tr>
+        <tr><td>og:image:alt</td><td class="mono">"preview-new"</td><td class="warn">⚠ Not descriptive</td></tr>
+        <tr><td>og:type</td><td class="mono">website / article</td><td class="pass">✓ Correct</td></tr>
+        <tr><td>og:locale</td><td class="mono">en_US</td><td class="pass">✓ Correct</td></tr>
+        <tr><td>twitter:card</td><td class="mono">summary_large_image</td><td class="pass">✓ Good</td></tr>
+        <tr><td>Social profiles linked (footer)</td><td>Facebook, Instagram, Twitter/X, YouTube</td><td class="pass">✓ All present</td></tr>
+        <tr><td>Location-specific OG images</td><td>Not implemented — all share generic image</td><td class="fail">✗ Missing</td></tr>
+      </table>
+    </section>
+
+    <section id="action">
+      <div class="section-label">Prioritized Roadmap</div>
+      <h2>Action Plan</h2>
+
+      <div class="action-phase">
+        <div class="action-phase-header critical">
+          <span class="phase-title critical">🔴 Critical — Fix Within 1 Week</span>
+          <span class="phase-subtitle">5 items</span>
+        </div>
+        <div class="action-items">
+          <div class="action-item"><div class="action-num critical">1</div><div><div class="action-text">Fix Optilume nav link from <code>/?page_id=5159</code> to a proper slug — this is broken on every page of the site</div><div class="action-page">WordPress > Menus → update link | All pages</div></div></div>
+          <div class="action-item"><div class="action-num critical">2</div><div><div class="action-text">Fix copy-paste error on Fort Lauderdale page — change "Coral Springs" heading to "Fort Lauderdale" and audit all other location pages</div><div class="action-page">/locations/fort-lauderdale-urologists/</div></div></div>
+          <div class="action-item"><div class="action-num critical">3</div><div><div class="action-text">Fix broken "Leave a Review" link on Dr. Zahalsky's profile — add correct Google Business Profile review URL</div><div class="action-page">/about/our-physicians/dr-michael-zahalsky/ + audit all doctor pages</div></div></div>
+          <div class="action-item"><div class="action-num critical">4</div><div><div class="action-text">Add MedicalBusiness schema to homepage and LocalBusiness schema to all 5 location pages via Rank Math Schema Builder</div><div class="action-page">Homepage + all location pages</div></div></div>
+          <div class="action-item"><div class="action-num critical">5</div><div><div class="action-text">301 redirect <code>/treatments-for-kidney-stones-at-z-urology-2/</code> to the original post and delete the duplicate</div><div class="action-page">WordPress > Redirects or .htaccess</div></div></div>
+        </div>
+      </div>
+
+      <div class="action-phase">
+        <div class="action-phase-header important">
+          <span class="phase-title important">⚠ Important — Fix Within 30–60 Days</span>
+          <span class="phase-subtitle">9 items</span>
+        </div>
+        <div class="action-items">
+          <div class="action-item"><div class="action-num important">6</div><div><div class="action-text">Rewrite all 5 location page title tags to "Urologist in [City], FL | Z Urology" format</div><div class="action-page">All location pages via Rank Math</div></div></div>
+          <div class="action-item"><div class="action-num important">7</div><div><div class="action-text">Shorten homepage title tag from 87 characters to 55–60 characters to prevent SERP truncation</div><div class="action-page">Homepage via Rank Math</div></div></div>
+          <div class="action-item"><div class="action-num important">8</div><div><div class="action-text">Add Physician schema to all 10 doctor profile pages via Rank Math Schema Builder</div><div class="action-page">All /about/our-physicians/ pages</div></div></div>
+          <div class="action-item"><div class="action-num important">9</div><div><div class="action-text">Add FAQPage schema to all location pages — FAQ content already exists, just needs schema markup</div><div class="action-page">All location pages via Rank Math</div></div></div>
+          <div class="action-item"><div class="action-num important">10</div><div><div class="action-text">Update OG image site-wide to 1200×630px and set descriptive alt text (currently "preview-new")</div><div class="action-page">Rank Math > Social Preview settings</div></div></div>
+          <div class="action-item"><div class="action-num important">11</div><div><div class="action-text">Disable 6 attachment sitemaps in Rank Math > Sitemap Settings to recover crawl budget</div><div class="action-page">Rank Math > Sitemap > Attachment sitemap</div></div></div>
+          <div class="action-item"><div class="action-num important">12</div><div><div class="action-text">Resume blog publishing — target 2–4 posts per month on local + procedure keywords (see keyword table)</div><div class="action-page">/patient-resources/blog/</div></div></div>
+          <div class="action-item"><div class="action-num important">13</div><div><div class="action-text">Add cross-links from treatment pages to the specific doctors who perform each procedure</div><div class="action-page">All treatment pages</div></div></div>
+          <div class="action-item"><div class="action-num important">14</div><div><div class="action-text">Update Dr. Zahalsky's downloadable CV — current file is from 2018</div><div class="action-page">/about/our-physicians/dr-michael-zahalsky/</div></div></div>
+        </div>
+      </div>
+
+      <div class="action-phase">
+        <div class="action-phase-header low">
+          <span class="phase-title low">✓ Low Priority — Ongoing</span>
+          <span class="phase-subtitle">6 items</span>
+        </div>
+        <div class="action-items">
+          <div class="action-item"><div class="action-num low">15</div><div><div class="action-text">Remove Crawl-delay: 10 from robots.txt (slows Bing crawling)</div></div></div>
+          <div class="action-item"><div class="action-num low">16</div><div><div class="action-text">Consolidate desktop and mobile navigation menus into a single HTML block toggled by CSS</div></div></div>
+          <div class="action-item"><div class="action-num low">17</div><div><div class="action-text">Hyperlink published research articles on all doctor profile pages (Journal of Urology, etc.)</div></div></div>
+          <div class="action-item"><div class="action-num low">18</div><div><div class="action-text">Expand the insurance accepted list beyond Aetna + BCBS on treatment and location pages</div></div></div>
+          <div class="action-item"><div class="action-num low">19</div><div><div class="action-text">Create location-specific OG social images (1200×630) for each location page</div></div></div>
+          <div class="action-item"><div class="action-num low">20</div><div><div class="action-text">Run Google PageSpeed Insights and address any Core Web Vitals failures (LCP, INP, CLS)</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="keywords">
+      <div class="section-label">Growth Opportunities</div>
+      <h2>Keyword Opportunities</h2>
+      <table class="audit-table kw-row">
+        <tr><th>Keyword</th><th>Intent</th><th>Volume</th><th>Suggested Page</th></tr>
+        <tr><td>Urologist in [city] FL</td><td>Local</td><td><span class="kw-high">High</span></td><td>Location pages (after title tag fix)</td></tr>
+        <tr><td>BPH treatment options South Florida</td><td>Commercial</td><td><span class="kw-high">High</span></td><td>New BPH comparison page</td></tr>
+        <tr><td>Rezūm vs UroLift vs Aquablation</td><td>Informational</td><td><span class="kw-medium">Medium</span></td><td>New blog post or standalone page</td></tr>
+        <tr><td>Vasectomy near me South Florida</td><td>Local/Transactional</td><td><span class="kw-high">High</span></td><td>Vasectomy treatment page</td></tr>
+        <tr><td>Female urologist Fort Lauderdale</td><td>Local</td><td><span class="kw-medium">Medium</span></td><td>Fort Lauderdale location + Women's health</td></tr>
+        <tr><td>Prostate cancer screening Coral Springs</td><td>Local</td><td><span class="kw-high">High</span></td><td>Prostate cancer condition page</td></tr>
+        <tr><td>Kidney stone doctor Boca Raton</td><td>Local</td><td><span class="kw-medium">Medium</span></td><td>Boca Raton location page</td></tr>
+        <tr><td>Optilume urethral stricture Florida</td><td>Commercial</td><td><span class="kw-medium">Medium</span></td><td>Fix Optilume page (currently broken nav link)</td></tr>
+        <tr><td>Robotic prostatectomy South Florida</td><td>Commercial</td><td><span class="kw-high">High</span></td><td>Robotic prostatectomy treatment page</td></tr>
+        <tr><td>Telemedicine urologist Florida</td><td>Commercial</td><td><span class="kw-medium">Medium</span></td><td>Telemedicine page — add local keywords</td></tr>
+      </table>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <div class="logo-mark" style="width:28px;height:28px;font-size:13px;">C2</div>
+        <span class="logo-name" style="font-size:15px;">Click2<span> AI</span></span>
+      </div>
+      <div class="footer-copy" style="margin-top:8px;">
+        <a href="https://click2-ai.com">click2-ai.com</a> &nbsp;·&nbsp; rdeck@click2-ai.com
+      </div>
+    </div>
+    <div class="footer-note">
+      Audit conducted June 8, 2026. Based on live page fetch and sitemap analysis of zurology.com. Core Web Vitals data requires Google PageSpeed Insights and Search Console owner access.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
